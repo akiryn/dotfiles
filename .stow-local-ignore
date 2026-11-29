@@ -1,0 +1,16 @@
+# Git metadata
+\.git$
+
+# Repository metadata
+^/\.gitignore$
+^/\.gitmodules$
+^/\.stow-local-ignore$
+^/\.stowrc$
+
+# Repository documentation
+^/README\.md$
+^/LICENSE$
+
+# Special deployment directories
+^/firefox$
+^/scripts$

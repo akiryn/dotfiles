@@ -1,0 +1,42 @@
+sanitise tridactylconfig
+
+colourscheme tokyonight-top
+set hintstyles.fg none
+set hintstyles.bg none
+set hintstyles.outline none
+
+set searchengine google
+set editorcmd kitty nvim
+set tabsort mru
+set bmarkfoldersearch true
+
+set searchurls.google https://www.google.com/search?q=%s
+set searchurls.gh https://github.com/search?q=%s
+set searchurls.aw https://wiki.archlinux.org/index.php?search=%s
+set searchurls.aur https://aur.archlinux.org/packages?K=%s
+set searchurls.yt https://www.youtube.com/results?search_query=%s
+set searchurls.crates https://crates.io/search?q=%s
+set searchurls.so https://stackoverflow.com/search?q=%s
+set searchurls.rd https://www.reddit.com/search/?q=%s
+set searchurls.bl https://search.bilibili.com/all?keyword=%s
+set searchurls.wiki https://en.wikipedia.org/w/index.php?search=%s
+set searchurls.wikicn https://zh.wikipedia.org/w/index.php?search=%s
+set searchurls.tr https://translate.google.com/?sl=auto&tl=zh-CN&text=%s&op=translate
+set jsurls.site async q => `https://www.google.com/search?num=100&q=${encodeURIComponent("site:" + new URL((await tri.webext.activeTab()).url).hostname + " " + q)}`
+
+quickmark g https://github.com/akiryn
+
+bind j scrollline 5
+bind k scrollline -5
+bind gD composite tabduplicate; tabdetach
+bind gb fillcmdline bmarks
+bind ;u elementunhide
+command tabyank jsb -p (async()=>{const tabs=await tri.webext.getSortedTabs();const tab=JS_ARG==="#"?await tri.webext.prevActiveTab():tabs[Number(JS_ARG)-1];if(tab?.url)await tri.excmds.clipboard("yank",tab.url)})()
+bind --mode=ex <C-o>yu ex.execute_ex_on_completion_args tabyank
+bind --mode=ex <C-o>ya ex.execute_ex_on_completion_args clipboard yank
+bind --mode=ex <A-j> ex.next_completion
+bind --mode=ex <A-k> ex.prev_completion
+
+" History
+set historyresults 200
+set historysort recent
