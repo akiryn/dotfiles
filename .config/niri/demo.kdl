@@ -1,0 +1,46 @@
+// 这是一个示例文件，用于补充一些独立搭建桌面时的可选配置（由于目前使用了dux套件故不再使用）
+
+
+
+// 以下是binds的补充，这些都需要放到binds{}内
+// 启动独立的 Waypaper 程序，通过其配置的后端设置壁纸，需要安装waypaper
+Mod+Alt+W hotkey-overlay-title="打开Waypaper Open Waypaper" {spawn "waypaper";}
+// 
+Mod+Alt+M hotkey-overlay-title="切换颜色策略 Change color strategy" {spawn "~/.config/niri/scripts/matugen-select-type";}
+//
+Mod+Alt+V hotkey-overlay-title="打开剪贴板 Open clipboard" {spawn "clipse-gui";}
+//
+Mod+Alt+L repeat=false hotkey-overlay-title="锁屏 Lock the Screen" { spawn "hyprlock"; }
+//
+Mod+Shift+P  hotkey-overlay-title="电源菜单 powermenu" { spawn "~/.config/niri/scripts/powermenu"; }
+//
+Mod+Ctrl+P hotkey-overlay-title="提取窗口信息 Pick information" { spawn "~/.config/niri/scripts/niri-pick" "focus"; }
+//
+Mod+P repeat=false hotkey-overlay-title="取色并复制HEX Color picker" { spawn-sh "\"$HOME/.config/niri/scripts/niri-pick\" hex && pw-play /usr/share/sounds/freedesktop/stereo/message.oga"; }
+Mod+D hotkey-overlay-title="打开应用启动器 Open the app launcher" { spawn "fuzzel"; }
+// 
+Mod+F2 repeat=false hotkey-overlay-title="重启waybar Restart Waybar"  {spawn-sh "pkill cava || true && pkill waybar || true && waybar ";}
+// 这一行是用waybar自己支持的信号功能隐藏waybar，但进程没有退出，资源占用依旧有
+Mod+F3 hotkey-overlay-title="显示/隐藏waybar Hide bar" {spawn-sh "killall -SIGUSR1 -x waybar";}
+//
+Mod+F10 hotkey-overlay-title="随机切换壁纸 Random wallpaper" {spawn "waypaper" "--random";}
+
+//
+XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="提高音量5% Increase volume by 5%" { spawn-sh "swayosd-client --output-volume +5 --max-volume 100 || wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
+XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="降低音量5% Decrease  volume by 5%" { spawn-sh "swayosd-client --output-volume -5 || wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+XF86AudioMute allow-when-locked=true hotkey-overlay-title="静音开关 Mute switch " { spawn-sh "swayosd-client --output-volume mute-toggle || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+XF86AudioMicMute allow-when-locked=true hotkey-overlay-title="麦克风开关 Microphone switch" { spawn-sh "swayosd-client --input-volume mute-toggle || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle "; }
+
+XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
+XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
+XF86MonBrightnessUp allow-when-locked=true { spawn "swayosd-client" "--brightness" "+5"; }
+XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "-5"; }
+
+// 以下是config的补充
+//
+spawn-at-startup "clipse" "--listen"
+spawn-at-startup "awww-daemon"
+spawn-at-startup "awww-daemon" "-n" "overview"
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "swayosd-server"

@@ -1,0 +1,27 @@
+layout{
+    focus-ring{
+        active-gradient from="#e1bbddE6" to="#b2c5ffE6" angle=135
+        urgent-color "#ffb4ab"
+
+        }
+}
+recent-windows {
+    highlight {
+        active-color "#38393f"
+        urgent-color "#ffb4ab"
+    }
+}
+// 内置screencast portal选择器的配色
+/- screen-cast-picker {
+    background-color "#1e1f25"
+    accent-color "#b2c5ff"
+    text-color "#e2e2e9"
+    accent-text-color "#172e60"
+}
+/- grid-overview {
+    minimized-highlight {
+        // off
+        color "#c0c6dd80"
+        urgent-color "#b2c5ff80"
+    }
+}
