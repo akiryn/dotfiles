@@ -1,0 +1,129 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+  "logo": {
+    "width": 25,
+    "color": {
+      "1": "blue",
+      "2": "blue"
+    },
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 2
+    }
+  },
+
+  "display": {
+    "separator": " ",
+    "color": {
+      "keys": "blue",
+      "title": "default",
+      "output": "default"
+    }
+  },
+
+  "modules": [
+    "break",
+
+    // 系统信息
+    {
+      "type": "os",
+      "key": "OS"
+    },
+    {
+      "type": "kernel",
+      "key": " ├   KER "
+    },
+    {
+      "type": "packages",
+      "key": " ├   PAK ",
+      "format": "{all}"
+    },
+    {
+      "type": "command",
+      "key": " ├   ROOT AGE ",
+      "text": "created=$(stat -c %W / 2>/dev/null) || created=0; now=$(date +%s); if [ \"$created\" -gt 0 ] && [ \"$created\" -le \"$now\" ]; then printf '%s days\n' \"$(( (now - created) / 86400 ))\"; else printf 'Unknown\n'; fi"
+    },
+    {
+      "type": "title",
+      "key": " └   USR "
+    },
+
+    "break",
+    "break",
+
+    // 桌面与终端
+    {
+      "type": "wm",
+      "key": "WM",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "de",
+      "key": " ├ 󱈹  DES ",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "shell",
+      "key": " ├   SHE ",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "terminal",
+      "key": " ├   TER ",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "terminalfont",
+      "key": " └   TFO ",
+      "keyColor": "magenta"
+    },
+
+    "break",
+    "break",
+
+    // 硬件信息
+    {
+      "type": "host",
+      "key": "PC ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "cpu",
+      "key": " ├   CPU ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "memory",
+      "key": " ├   MEM ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "swap",
+      "key": " ├   SWP ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "gpu",
+      "key": " ├ 󰢮  GPU ",
+      "format": "{vendor} {name}",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "display",
+      "key": " ├   MON ",
+      "format": "{name} {width}x{height}@{refresh-rate} Hz",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "disk",
+      "key": " └ 󰋊  DIS ",
+      "keyColor": "cyan"
+    },
+
+    "break",
+    "break",
+    "colors"
+  ]
+}

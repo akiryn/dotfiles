@@ -16,3 +16,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Runtime files
+/.config/btop/btop.log
+/.config/lazygit/state.yml
