@@ -34,8 +34,8 @@ bind ;u elementunhide
 command tabyank jsb -p (async()=>{const tabs=await tri.webext.getSortedTabs();const tab=JS_ARG==="#"?await tri.webext.prevActiveTab():tabs[Number(JS_ARG)-1];if(tab?.url)await tri.excmds.clipboard("yank",tab.url)})()
 bind --mode=ex <C-o>yu ex.execute_ex_on_completion_args tabyank
 bind --mode=ex <C-o>ya ex.execute_ex_on_completion_args clipboard yank
-bind --mode=ex <A-j> ex.next_completion
-bind --mode=ex <A-k> ex.prev_completion
+bind --mode=ex <C-j> ex.next_completion
+bind --mode=ex <C-k> ex.prev_completion
 
 " History
 set historyresults 200
