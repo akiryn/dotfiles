@@ -46,7 +46,7 @@ source <(fzf --zsh)
 eval "$(zoxide init zsh)"
 
 # ── Starship 提示符 ───────────────────────────
-eval "$(starship init zsh)"
+    eval "$(starship init zsh)"
 
 # ── 语法高亮：保持最后加载 ─────────────────────
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
@@ -72,3 +72,6 @@ export VISUAL=nvim
 
 # Pi
 export PATH="/home/y/.pi/agent/bin:$PATH"
+
+# Cargo-installed command-line tools
+export PATH="$HOME/.cargo/bin:$PATH"

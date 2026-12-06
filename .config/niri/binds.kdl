@@ -12,7 +12,7 @@ binds {
     // Mod-Shift-/, which is usually the same as Mod-?,
     // shows a list of important hotkeys.
 
-    Mod+Shift+Slash hotkey-overlay-title="快捷键教程 Keybind tutorial" { spawn "~/.config/niri/scripts/niri-keybind-menu"; }
+    // Mod+Shift+Slash hotkey-overlay-title="快捷键教程 Keybind tutorial" { spawn "~/.config/niri/scripts/niri-keybind-menu"; }
     Mod+Alt+W hotkey-overlay-title="DMS 壁纸选择" { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
     Mod+Alt+V hotkey-overlay-title="DMS 剪贴板" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
     Mod+F1 repeat=false hotkey-overlay-title="打开DMS设置" { spawn "dms" "ipc" "call" "settings" "open"; }
@@ -23,7 +23,8 @@ binds {
 
 
     Mod+A hotkey-overlay-title="区域截图" { spawn-sh "dms screenshot region --dir \"$HOME/Pictures/Screenshots\""; }
-    Mod+Shift+A hotkey-overlay-title="截图并标注" { spawn-sh "dms screenshot region --stdout --no-file --no-clipboard --no-notify | satty -f -"; }
+    // Mod+Shift+A hotkey-overlay-title="截图并标注" { spawn-sh "dms screenshot region --stdout --no-file --no-clipboard --no-notify | satty -f -"; }
+    Mod+Shift+A hotkey-overlay-title="mark-shot" { spawn-sh "mark-shot -r -t cp"; }
     Mod+Ctrl+A hotkey-overlay-title="当前窗口截图" { spawn-sh "dms screenshot window --dir \"$HOME/Pictures/Screenshots\""; }
     Mod+Ctrl+Shift+A hotkey-overlay-title="当前屏幕截图" { spawn-sh "dms screenshot full --dir \"$HOME/Pictures/Screenshots\""; }
 

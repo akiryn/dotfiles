@@ -21,6 +21,7 @@ accent = 'blue'
 cyan = 'cyan'
 duration_bg = 'cyan'
 duration_fg = 'black'
+
 [os]
 disabled = false
 format = '[ $symbol ]($style)'
