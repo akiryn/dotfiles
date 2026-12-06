@@ -36,6 +36,10 @@ bind --mode=ex <C-o>yu ex.execute_ex_on_completion_args tabyank
 bind --mode=ex <C-o>ya ex.execute_ex_on_completion_args clipboard yank
 bind --mode=ex <C-j> ex.next_completion
 bind --mode=ex <C-k> ex.prev_completion
+bind <A-q> tabprev
+bind <A-e> tabnext
+bind <AC-q> tabmove -1
+bind <AC-e> tabmove +1
 
 " History
 set historyresults 200
