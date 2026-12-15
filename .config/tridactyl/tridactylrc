@@ -1,6 +1,7 @@
 sanitise tridactylconfig
 
-colourscheme tokyonight-top
+colourscheme tokyonight
+
 set hintstyles.fg none
 set hintstyles.bg none
 set hintstyles.outline none
