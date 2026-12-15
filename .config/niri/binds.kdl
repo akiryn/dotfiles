@@ -27,6 +27,7 @@ binds {
     Mod+Shift+A hotkey-overlay-title="mark-shot" { spawn-sh "mark-shot -r -t cp"; }
     Mod+Ctrl+A hotkey-overlay-title="当前窗口截图" { spawn-sh "dms screenshot window --dir \"$HOME/Pictures/Screenshots\""; }
     Mod+Ctrl+Shift+A hotkey-overlay-title="当前屏幕截图" { spawn-sh "dms screenshot full --dir \"$HOME/Pictures/Screenshots\""; }
+    Mod+Alt+A { spawn "mark-shot" "--pin-clipboard"; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+D hotkey-overlay-title="应用启动器" { spawn "dms" "ipc" "call" "launcher" "toggle"; }
