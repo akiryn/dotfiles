@@ -71,7 +71,7 @@ export EDITOR=nvim
 export VISUAL=nvim
 
 # Pi
-export PATH="/home/y/.pi/agent/bin:$PATH"
+export PATH="$HOME/.pi/agent/bin:$PATH"
 
 # Cargo-installed command-line tools
 export PATH="$HOME/.cargo/bin:$PATH"
