@@ -20,3 +20,9 @@ Thumbs.db
 # Runtime files
 /.config/btop/btop.log
 /.config/lazygit/state.yml
+
+# DMS / Matugen generated themes
+/.config/kitty/dank-tabs.conf
+/.config/kitty/dank-theme.conf
+/.config/niri/dms/colors.kdl
+/.config/nvim/colors/dms.lua
