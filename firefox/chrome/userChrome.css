@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Firefox - Minimal One-Line Layout
+   ========================================================================== */
+
+@import url("oneline_toolbar.css");
+
+
+/* ==========================================================================
+   1. Variables
+   ========================================================================== */
+
+:root {
+    --floating-urlbar-width: min(65vw, 680px);
+    --floating-urlbar-top: 18vh;
+    --floating-urlbar-height: 42px;
+    --floating-urlbar-radius: 8px;
+    --floating-urlbar-font-size: 15px;
+}
+
+
+/* ==========================================================================
+   2. Toolbar Layout
+   ========================================================================== */
+
+/* Navigation and tabs share a single row */
+
+:root:not([customizing], [chromehidden~="toolbar"])
+#navigator-toolbox {
+    grid-template-columns:
+        fit-content(260px) minmax(0, 1fr) !important;
+}
+
+
+/* Allow navigation area to shrink */
+
+:root:not([customizing]) #nav-bar,
+:root:not([customizing]) #nav-bar-customization-target {
+    min-width: 0 !important;
+}
+
+:root:not([customizing]) #nav-bar {
+    padding-block: 0 !important;
+}
+
+
+/* Remove window drag spaces */
+
+:root:not([customizing])
+:is(#nav-bar, #TabsToolbar) > .titlebar-spacer {
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* Restore native layout during customization */
+
+:root[customizing] #navigator-toolbox {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+}
+
+:root[customizing] #nav-bar,
+:root[customizing] #TabsToolbar,
+:root[customizing] #toolbar-menubar {
+    order: initial !important;
+}
+
+
+/* ==========================================================================
+   3. Toolbar Visibility
+   ========================================================================== */
+
+/* Navigation toolbar whitelist */
+
+:root:not([customizing])
+#nav-bar-customization-target > :not(
+    #urlbar-container,
+    #developer-button,
+    #fxa-toolbar-menu-button,
+    #unified-extensions-button
+) {
+    display: none !important;
+}
+
+
+/* Hide toolbar overflow button */
+
+:root:not([customizing])
+#nav-bar-overflow-button {
+    display: none !important;
+}
+
+
+/* Keep only the tab strip */
+
+:root:not([customizing])
+#TabsToolbar-customization-target > :not(
+    #tabbrowser-tabs
+) {
+    display: none !important;
+}
+
+
+/* Hide new tab button */
+
+:root:not([customizing])
+#tabs-newtab-button {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   4. Floating URL Bar
+   ========================================================================== */
+
+/* Hide URL bar when unfocused */
+
+:root:not([customizing], [chromehidden~="toolbar"])
+#nav-bar:not(:has(#urlbar:focus-within))
+#urlbar-container {
+    flex: 0 0 0 !important;
+
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+
+    opacity: 0 !important;
+    overflow: clip !important;
+}
+
+
+/* Floating URL bar when focused */
+
+:root:not([customizing], [chromehidden~="toolbar"])
+#urlbar-container:has(#urlbar:focus-within) {
+    position: fixed !important;
+
+    top: var(--floating-urlbar-top) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+
+    width: var(--floating-urlbar-width) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 32px) !important;
+
+    height: var(--floating-urlbar-height) !important;
+
+    margin-inline: auto !important;
+    margin-block: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+    z-index: 9999 !important;
+
+    opacity: 1 !important;
+    overflow: visible !important;
+
+    border-radius: var(--floating-urlbar-radius) !important;
+}
+
+
+/* URL bar input */
+
+#urlbar:focus-within {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+
+    font-size: var(--floating-urlbar-font-size) !important;
+
+    --urlbar-border-radius:
+        var(--floating-urlbar-radius) !important;
+
+    --urlbarview-border-radius:
+        var(--floating-urlbar-radius) !important;
+
+    --urlbar-background-border-radius:
+        var(--floating-urlbar-radius) !important;
+
+    --urlbar-background-border-top-radius-open:
+        var(--floating-urlbar-radius) !important;
+
+    --urlbar-background-overhang-open: 0px !important;
+
+    --urlbar-input-growth-open-block: 0px !important;
+    --urlbar-input-growth-open-inline: 0px !important;
+}
+
+#urlbar:focus-within .urlbar-input-container {
+    padding-inline: 12px !important;
+}
+
+
+/* ==========================================================================
+   5. Search Suggestions
+   ========================================================================== */
+
+#urlbar .urlbarView {
+    --urlbarview-border-radius:
+        var(--floating-urlbar-radius) !important;
+
+    --urlbarview-row-border-radius: 5px !important;
+    --urlbarview-row-min-height: 32px !important;
+    --urlbarview-row-padding-block: 3px !important;
+}
+
+
+/* Restore all four corners */
+
+#urlbar .urlbarView-background {
+    clip-path: none !important;
+
+    inset-block-start:
+        calc(-1 * var(--urlbarview-margin-block, 0px)) !important;
+
+    border-radius: var(--floating-urlbar-radius) !important;
+}
+
+
+/* Compact suggestion rows */
+
+#urlbar .urlbarView-row {
+    --urlbarview-row-extra-padding-block: 0px !important;
+}
+
+#urlbar .urlbarView-row-inner {
+    padding-block: 4px !important;
+    min-height: 24px !important;
+}
+
+
+/* ==========================================================================
+   6. Responsive Layout
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    :root {
+        --floating-urlbar-width: 85vw;
+        --floating-urlbar-top: 12vh;
+    }
+}
+
+@media (max-height: 600px) {
+    :root {
+        --floating-urlbar-top: 60px;
+        --floating-urlbar-height: 40px;
+    }
+}
