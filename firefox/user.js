@@ -18,7 +18,27 @@ user_pref("userchrome.navbar-tabs-oneliner.tabs-on-right.enabled", true);
 // Automatically hide the downloads button
 user_pref("browser.download.autohideButton", true);
 
-// 启动时恢复会话，保留最近关闭的标签和窗口
+// Firefox Home
+user_pref("browser.startup.homepage", "about:home");
+user_pref("browser.newtabpage.enabled", true);
+
+// Homepage appearance
+user_pref("browser.newtabpage.activity-stream.hideLogo", false);
+user_pref("browser.newtabpage.activity-stream.showSearch", true);
+
+// Homepage content
+user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
+user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
+user_pref("browser.newtabpage.activity-stream.feeds.section.highlights", false);
+user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
+user_pref("browser.newtabpage.activity-stream.showWeather", false);
+
+// Sponsored content
+user_pref("browser.newtabpage.activity-stream.showSponsoredCheckboxes", false);
+user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
+user_pref("browser.newtabpage.activity-stream.showSponsored", false);
+
+// Session
 user_pref("browser.sessionstore.max_tabs_undo", 50);
 user_pref("browser.sessionstore.max_windows_undo", 5);
 user_pref("browser.startup.page", 3);
@@ -45,8 +65,6 @@ user_pref("app.shield.optoutstudies.enabled", false);
 user_pref("browser.discovery.enabled", false);
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
-user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
-user_pref("browser.newtabpage.activity-stream.showSponsored", false);
 
 // 书签菜单、页内查找与 PDF
 user_pref("browser.bookmarks.openInTabClosesMenu", false);
