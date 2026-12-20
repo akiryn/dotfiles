@@ -15,6 +15,9 @@ user_pref("browser.tabs.closeWindowWithLastTab", false);
 // One-line layout
 user_pref("userchrome.navbar-tabs-oneliner.tabs-on-right.enabled", true);
 
+// Automatically hide the downloads button
+user_pref("browser.download.autohideButton", true);
+
 // 启动时恢复会话，保留最近关闭的标签和窗口
 user_pref("browser.sessionstore.max_tabs_undo", 50);
 user_pref("browser.sessionstore.max_windows_undo", 5);
