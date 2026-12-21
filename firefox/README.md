@@ -187,6 +187,84 @@ webpage.
 | gD | Duplicate and detach tab |
 | ;u | Unhide elements |
 
+#### Search engines
+
+Use `o` to search in the current tab or `t` to search in a new tab.
+
+```text
+t gh niri
+t aw firefox
+t man pacman
+t cpp std::vector
+t rs tokio
+```
+
+| Category | Aliases |
+| --- | --- |
+| GitHub | `gh` repositories and general search, `ghc` code, `ghi` issues |
+| Arch Linux | `aw` ArchWiki, `arch` packages, `aur` AUR, `man` manual pages |
+| C++ | `cpp` cppreference |
+| Python | `py` Python documentation |
+| Rust | `cr` crates.io, `rs` docs.rs, `rust` standard library |
+| Web development | `mdn` MDN Web Docs |
+| Programming | `so` Stack Overflow |
+| Research | `arxiv` arXiv, `scholar` Google Scholar |
+| Community | `rd` Reddit |
+| Media | `yt` YouTube, `bl` Bilibili |
+| Reference | `wiki` Wikipedia, `wikicn` Chinese Wikipedia |
+| Translation | `tr` Google Translate |
+| Current website | `site` Google site search |
+
+#### Visual search
+
+Select text on a webpage and press `Space` followed by a search key.
+Results open in a new tab.
+
+| Shortcut | Search engine |
+| --- | --- |
+| Space g | Google |
+| Space h | GitHub |
+| Space s | Current website |
+| Space a | ArchWiki |
+| Space m | Arch Linux manual pages |
+| Space c | cppreference |
+| Space p | Python documentation |
+| Space r | docs.rs |
+| Space d | MDN Web Docs |
+| Space t | Google Translate |
+| Space w | Wikipedia |
+| Space y | YouTube |
+
+#### Quickmarks
+
+| Destination | Current tab | New tab | New window |
+| --- | --- | --- | --- |
+| GitHub profile | `gog` | `gng` | `gwg` |
+| ChatGPT | `goc` | `gnc` | `gwc` |
+
+#### Useful built-in shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `b` / `B` | Search tabs in the current window / all windows |
+| `O` | Edit the current URL |
+| `T` | Edit the current URL and open it in a new tab |
+| `gu` / `gU` | Navigate to the parent URL / site root |
+| `F` | Open a link in a background tab |
+| `;gb` | Open multiple links in background tabs |
+| `;gd` | Open multiple links without loading them immediately |
+| `;y` | Copy a link URL |
+| `yy` | Copy the current URL |
+| `yt` | Copy the page title |
+| `ym` | Copy the current page as a Markdown link |
+| `Ctrl+i` | Open the external editor in Insert mode |
+
+Reload the configuration after editing `tridactylrc`.
+
+```vim
+:source
+```
+
 The complete configuration is maintained in
 [tridactylrc](../.config/tridactyl/tridactylrc).
 
