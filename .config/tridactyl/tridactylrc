@@ -28,19 +28,41 @@ set historysort recent
 " ==========================================================================
 " 4. Search Engines
 " ==========================================================================
+" GitHub
 set searchurls.gh https://github.com/search?q=%s
+set searchurls.ghc https://github.com/search?type=code&q=%s
+set searchurls.ghi https://github.com/search?type=issues&q=%s
+
+" Arch Linux
 set searchurls.aw https://wiki.archlinux.org/index.php?search=%s
 set searchurls.arch https://archlinux.org/packages/?q=%s
 set searchurls.aur https://aur.archlinux.org/packages?K=%s
-set searchurls.yt https://www.youtube.com/results?search_query=%s
+set searchurls.man https://man.archlinux.org/search?q=%s
+
+" Programming
+set searchurls.cpp https://en.cppreference.com/index.php?search=%s
+set searchurls.py https://docs.python.org/3/search.html?q=%s
+set searchurls.mdn https://developer.mozilla.org/en-US/search?q=%s
 set searchurls.cr https://crates.io/search?q=%s
+set searchurls.rs https://docs.rs/releases/search?query=%s
+set searchurls.rust https://doc.rust-lang.org/std/?search=%s
 set searchurls.so https://stackoverflow.com/search?q=%s
+
+" Research
+set searchurls.arxiv https://arxiv.org/search/?query=%s&searchtype=all
+
+" Community and Media
 set searchurls.rd https://www.reddit.com/search/?q=%s
+set searchurls.yt https://www.youtube.com/results?search_query=%s
 set searchurls.bl https://search.bilibili.com/all?keyword=%s
+
+" Reference and Translation
 set searchurls.wiki https://en.wikipedia.org/w/index.php?search=%s
 set searchurls.wikicn https://zh.wikipedia.org/w/index.php?search=%s
 set searchurls.tr https://translate.google.com/?sl=auto&tl=zh-CN&text=%s&op=translate
-set jsurls.site async q => `https://www.google.com/search?num=100&q=${encodeURIComponent("site:" + new URL((await tri.webext.activeTab()).url).hostname + " " + q)}`
+
+" Search within the current website
+set jsurls.site async q => `https://www.google.com/search?q=${encodeURIComponent("site:" + new URL((await tri.webext.activeTab()).url).hostname + " " + q)}`
 
 " ==========================================================================
 " 5. Quickmarks
@@ -78,3 +100,23 @@ bind --mode=ex <C-k> ex.prev_completion
 command tabyank jsb -p (async()=>{const tabs=await tri.webext.getSortedTabs();const tab=JS_ARG==="#"?await tri.webext.prevActiveTab():tabs[Number(JS_ARG)-1];if(tab?.url)await tri.excmds.clipboard("yank",tab.url)})()
 bind --mode=ex <C-o>yu ex.execute_ex_on_completion_args tabyank
 bind --mode=ex <C-o>ya ex.execute_ex_on_completion_args clipboard yank
+
+" ==========================================================================
+" 10. Visual Search
+" ==========================================================================
+" General
+bind --mode=visual <Space>g composite js tri.dom.getSelection().toString().trim() | tabopen google
+bind --mode=visual <Space>h composite js tri.dom.getSelection().toString().trim() | tabopen gh
+bind --mode=visual <Space>s composite js tri.dom.getSelection().toString().trim() | tabopen site
+" Linux
+bind --mode=visual <Space>a composite js tri.dom.getSelection().toString().trim() | tabopen aw
+bind --mode=visual <Space>m composite js tri.dom.getSelection().toString().trim() | tabopen man
+" Programming
+bind --mode=visual <Space>c composite js tri.dom.getSelection().toString().trim() | tabopen cpp
+bind --mode=visual <Space>p composite js tri.dom.getSelection().toString().trim() | tabopen py
+bind --mode=visual <Space>r composite js tri.dom.getSelection().toString().trim() | tabopen rs
+bind --mode=visual <Space>d composite js tri.dom.getSelection().toString().trim() | tabopen mdn
+" Reference and Media
+bind --mode=visual <Space>t composite js tri.dom.getSelection().toString().trim() | tabopen tr
+bind --mode=visual <Space>w composite js tri.dom.getSelection().toString().trim() | tabopen wiki
+bind --mode=visual <Space>y composite js tri.dom.getSelection().toString().trim() | tabopen yt
